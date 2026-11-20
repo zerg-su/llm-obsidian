@@ -14,8 +14,10 @@ sessions: []
 Автогенерируемый листинг (reindex.py --folder-indexes). Ручной текст вне маркеров сохраняется.
 
 <!-- AUTO-INDEX START -->
-_31 pages, updated 2026-08-05_
+_33 pages, updated 2026-08-30_
 
+- [[2026-08-06-154927-llm-obsidian-2-6-6-zakrytie-lifecycle-debt-posle-2-6-5]] — pending, 2026-08-30 `c-000127`
+- [[2026-08-09-151537-llm-obsidian-2-6-7-bounded-harness-stabilization-and-root-sc]] — pending, 2026-08-09 `c-000128`
 - [[2026-08-04-112015-llm-obsidian-2-6-4-unattended-callback-submit-watchdog]] — pending, 2026-08-05 `c-000099`
 - [[2026-08-05-113349-llm-obsidian-2-6-5-event-driven-lifecycle-bounded-finalizati]] — pending, 2026-08-05 `c-000117`
 - [[2026-08-05-145351-llm-obsidian-2-6-5-join-stability-activation-release]] — pending, 2026-08-05 `c-000122`

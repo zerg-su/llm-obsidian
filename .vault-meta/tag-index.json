@@ -182,7 +182,8 @@
     "wiki/plans/2026-08-04-175932-llm-obsidian-2-6-4-subplan-a-callback-control-plane.md",
     "wiki/plans/2026-08-04-175932-llm-obsidian-2-6-4-subplan-b-durable-decisions.md",
     "wiki/plans/2026-08-05-113349-llm-obsidian-2-6-5-event-driven-lifecycle-bounded-finalizati.md",
-    "wiki/plans/2026-08-06-154927-llm-obsidian-2-6-6-zakrytie-lifecycle-debt-posle-2-6-5.md"
+    "wiki/plans/2026-08-06-154927-llm-obsidian-2-6-6-zakrytie-lifecycle-debt-posle-2-6-5.md",
+    "wiki/questions/Orca — возможности и штатные скиллы для ShinraCore.md"
   ],
   "historical-migration": [
     "wiki/plans/2026-07-19-v2-1-1-code-owned-optimization-plan.md"
@@ -304,6 +305,9 @@
   ],
   "onboarding": [
     "wiki/getting-started.md"
+  ],
+  "orca": [
+    "wiki/questions/Orca — возможности и штатные скиллы для ShinraCore.md"
   ],
   "orchestration": [
     "wiki/concepts/Unattended Pipeline.md"
@@ -524,13 +528,17 @@
     "wiki/meta/sessions/LLM Obsidian 2.5.0 implementation.md",
     "wiki/meta/sessions/LLM Obsidian v2.1.2 semantic acceptance refactor.md"
   ],
+  "shinracore": [
+    "wiki/questions/Orca — возможности и штатные скиллы для ShinraCore.md"
+  ],
   "skill-authoring": [
     "wiki/comparisons/Superpowers vs Matt Pocock Skills.md"
   ],
   "skills": [
     "wiki/comparisons/Superpowers vs Matt Pocock Skills.md",
     "wiki/meta/daily-pipeline-guide.md",
-    "wiki/plans/2026-07-31-223011-llm-obsidian-2-5-10-real-task-dogfood.md"
+    "wiki/plans/2026-07-31-223011-llm-obsidian-2-5-10-real-task-dogfood.md",
+    "wiki/questions/Orca — возможности и штатные скиллы для ShinraCore.md"
   ],
   "source": [
     "wiki/sources/_index.md"

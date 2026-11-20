@@ -14,8 +14,9 @@ sessions: []
 Автогенерируемый листинг (reindex.py --folder-indexes). Ручной текст вне маркеров сохраняется.
 
 <!-- AUTO-INDEX START -->
-_26 pages, updated 2026-08-05_
+_27 pages, updated 2026-08-13_
 
+- [[RC6.4 autonomous continuation dogfood R2]] — active, 2026-08-13 `c-000130`
 - [[LLM Obsidian 2.6.5 Subplan B provider events and delivery]] — active, 2026-08-05 `c-000124`
 - [[LLM Obsidian 2.6.5 Subplan C bounded finalization and DSL]] — active, 2026-08-05 `c-000126`
 - [[LLM Obsidian 2.6.3 Russian technical documentation]] — active, 2026-08-04 `c-000105`

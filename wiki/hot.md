@@ -2,7 +2,7 @@
 type: meta
 title: "Hot Cache"
 created: 2026-07-05
-updated: 2026-08-13
+updated: 2026-11-20
 tags:
   - meta
   - hot-cache
@@ -34,6 +34,7 @@ Navigation: [[index]] | [[log]] | [[overview]]
 
 ## Recent Changes
 
+- 2026-11-20: [[Orca — возможности и штатные скиллы для ShinraCore]] — Orca 1.4.264, встроенные скиллы, хуки и границы интеграции (`c-000133`)
 - 2026-08-13: [[RC6.4 autonomous continuation dogfood R2]] — finalized task result (`c-000130`)
 - 2026-08-05: [[LLM Obsidian 2.6.5 Subplan C bounded finalization and DSL]] — finalized task result (`c-000126`)
 - 2026-08-05: [[LLM Obsidian 2.6.5 Subplan B provider events and delivery]] — finalized task result (`c-000124`)
@@ -48,7 +49,6 @@ Navigation: [[index]] | [[log]] | [[overview]]
 - 2026-08-02: [[LLM Obsidian 2.6 dogfood RT1 callback watchdog architecture]] — finalized task result (`c-000088`)
 - 2026-08-02: [[LLM Obsidian 2.6 dogfood RT4 callback fallback prototype]] — finalized task result (`c-000086`)
 - 2026-08-02: [[LLM Obsidian 2.6 paired fix post-change final]] — finalized task result (`c-000084`)
-- 2026-08-01: [[LLM Obsidian 2.6 skill workstream A]] — finalized task result (`c-000078`)
 
 ## Active Threads
 
