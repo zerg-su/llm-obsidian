@@ -69,7 +69,7 @@
         "(?i)\\bисследуй\\b.{0,40}\\b(источник|веб|интернет)",
         "(?i)\\bпроведи исследование\\b"
       ],
-      "hint": "Protected minimal-context research; unsafe full-context route remains explicit"
+      "hint": "Cited web research in the current session; fetched pages are untrusted"
     },
     {
       "skill": "debug",

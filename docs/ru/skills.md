@@ -4,7 +4,7 @@ Skill — versioned reasoning contract. Claude использует plugin skill
 Codex — `$llm-obsidian:name`. Другой agent может прочитать
 `skills/<name>/SKILL.md` вручную. Router даёт hint, но не расширяет разрешения.
 
-## Каталог 43 skills
+## Каталог skills
 
 | Skill и вызов | Когда применять | Вход | Результат и граница | Permission/effect · минимальный пример |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Codex — `$llm-obsidian:name`. Другой agent может прочитать
 | `plain-talk` · `/plain-talk` · `$llm-obsidian:plain-talk` | Строгая переделка или объяснение текста простым техническим языком (~80% ASD-STE100) | Текст, вопрос или прошлый ответ; режим explain/rewrite/audit | Текст с главным выводом первым; для rewrite — «What changed»; смысл не меняется | No-write output · `/plain-talk перепиши ответ` |
 | `prototype` · `/prototype` · `$llm-obsidian:prototype` | Ответить на один технический вопрос spike'ом | Один bounded question | Disposable evidence; не production change | Disposable-worktree write · `/prototype можно ли compile spec` |
 | `reap` · `/reap` · `$llm-obsidian:reap` | Закрыть approved dispatch task | Terminal task/review evidence | Typed Wiki Summary, review archive, lifecycle close | Coordinator-owned vault/lifecycle effect · `/reap` |
-| `research` · `/research` · `$llm-obsidian:research` | Текущий/нишевый вопрос с источниками | Bounded query и minimal context | Isolated fetch + networkless synthesis | Protected network fetch · `/research PipelineSpec guidance` |
+| `research` · `/research` · `$llm-obsidian:research` | Текущий/нишевый вопрос с источниками | Вопрос; сначала поиск по wiki | Ответ с URL для каждого web-утверждения; fetched text — untrusted | Network в текущей сессии; запись в вольт только через `/save` · `/research PipelineSpec guidance` |
 | `resolve-conflict` · `/resolve-conflict` · `$llm-obsidian:resolve-conflict` | Уже существующий Git conflict | Exact conflicted worktree и intent evidence | Один resolved conflict set | Exact-worktree write · `/resolve-conflict` |
 | `review` · `/review` · `$llm-obsidian:review` | Проверить outcome/code/spec/release | Purpose, exact HEAD и evidence boundary | Harness-owned read-only reviewer lanes | Provider lifecycle через harness · `/review --deep` |
 | `save-plan` · `/save-plan` · `$llm-obsidian:save-plan` | Сохранить утверждённый план | Plan body и provenance | Canonical wiki plan | Vault transaction · `/save-plan` |
@@ -44,12 +44,11 @@ Codex — `$llm-obsidian:name`. Другой agent может прочитать
 | `split` · `/split` · `$llm-obsidian:split` | Preview или явная bounded activation approved plan | Frozen plan/Outcome Contract, bounded candidates; для activation — `--dispatch` | Exact SplitManifest; preview имеет zero effects, activation запускает dependency-ready workspace children через harness и принимает только exact approved resource-free receipts | Preview: read-only · `/split wiki/plans/example.md`; activation: `/split --dispatch wiki/plans/example.md` |
 | `tdd` · `/tdd` · `$llm-obsidian:tdd` | Реализовать ясное поведение | Authorized behavior и observable seam | RED→GREEN slices; не diagnosis-only | Product/test writes · `/tdd fail-closed parent gate` |
 | `tech-doc` · `/tech-doc` · `$llm-obsidian:tech-doc` | Написать или проверить runbook, README, how-to | Целевой файл или тема, читатель, языки | Документ по структуре QRH/S1000D с проверенными командами и `doc-lint`; не коммитит, `wiki/` только через `/save` | Edit названных doc-файлов · `/tech-doc README.md` |
-| `unsafe-research` · `/unsafe-research` · `$llm-obsidian:unsafe-research` | Явно принять single-context web risk | Query, full context, explicit authorization | Cited answer; никогда не fallback protected research | Network с принятым context risk · `/unsafe-research current vendor status` |
 | `vault-repair` · `/vault-repair` · `$llm-obsidian:vault-repair` | Stop сообщил `COMMIT_BLOCKED` | Exact log и dirty paths | Один recovery/validation/Stop repair pass | Bounded local pipeline; no ownership bypass · `/vault-repair` |
 | `wiki-fold` · `/wiki-fold` · `$llm-obsidian:wiki-fold` | Свернуть старые operation-log entries | Oldest unprocessed entries | Deterministic rollup, dry-run по умолчанию | Vault transaction только explicit commit · `/wiki-fold --dry-run` |
-| `wiki-ingest` · `/wiki-ingest` · `$llm-obsidian:wiki-ingest` | Импортировать local document/protected URL | File path или protected URL | Normalize, dedup, provenance, one transaction | Local read/isolated fetch + vault write · `/wiki-ingest report.pdf` |
+| `wiki-ingest` · `/wiki-ingest` · `$llm-obsidian:wiki-ingest` | Импортировать local document или URL | File path или URL | Normalize, dedup, provenance, one transaction | Local read/download во временный файл + vault write · `/wiki-ingest report.pdf` |
 | `wiki-lint` · `/wiki-lint` · `$llm-obsidian:wiki-lint` | Проверить здоровье vault | Vault scope и нужный report | Orphans, links, claims, frontmatter, dashboards | Read audit; dashboard write по contract · `/wiki-lint` |
-| `wiki-query` · `/wiki-query` · `$llm-obsidian:wiki-query` | Ответить из wiki | Query и quick/standard/deep mode | Grounded vault answer; web gap isolated | Vault read; optional isolated fetch · `/wiki-query deep callback` |
+| `wiki-query` · `/wiki-query` · `$llm-obsidian:wiki-query` | Ответить из wiki | Query и quick/standard/deep mode | Grounded vault answer; web gap с цитатами URL | Vault read; optional web fetch в deep mode · `/wiki-query deep callback` |
 | `wiki` · `/wiki` · `$llm-obsidian:wiki` | Познакомиться с vault и выбрать маршрут | Goal или orientation question | Read-only orientation, не mutation | Read-only · `/wiki как сохранить решение` |
 
 ## Выбор и комбинации

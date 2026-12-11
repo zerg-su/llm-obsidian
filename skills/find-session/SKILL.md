@@ -35,8 +35,6 @@ output `preview only` (the user decides what to do with the results).
 The only reason for a single `AskUserQuestion`: the search topic cannot be extracted
 from the prompt at all ("find that session" with no hint of the subject).
 
-If invoked from a `/dispatch` chain — scope is pre-loaded from the dispatch.
-
 ---
 
 ## Phase 1: Extract keywords
@@ -105,18 +103,11 @@ Window filter: `timestamp >= now() - window_days * 86400 * 1000` (ms).
 
 Each candidate: `{sid, ts, project, hits, first_keyword_seen, preview}`.
 
-Score formula:
+Rank by keyword matches (distinct keywords matched in the prompt or a linked page title), then by recency (newer first).
 
-```
-score = recency_weight * keyword_hits
+Dedupe by `sid` — keep the highest-ranked record per session.
 
-recency_weight = exp(-days_since / 30)   # half-life ~ 21 days
-keyword_hits = count of distinct keywords matched in (prompt OR linked page title)
-```
-
-Dedupe by `sid` — keep the highest-score record per session.
-
-Sort DESC by score. Top 5.
+Top 5.
 
 ---
 
@@ -161,7 +152,7 @@ This is the first touch of this topic. Suggested next step:
 If the 30-day window returns 0 but the keywords look fine:
 
 ```markdown
-Note: searched the last 30 days. If nothing turned up — try `--all-time` (1 year of history) or relax the keywords.
+Note: searched the last 30 days. If nothing turned up — widen the window (for example 365 days) or relax the keywords.
 ```
 
 ### Partial source failure
@@ -189,5 +180,5 @@ To open an identified Claude/Codex session in Orca, use
 - ❌ Semantic embedding / vector search — out of scope here by design; propose separately if boring retrieval proves insufficient.
 - ❌ Reading full session JSONL from `~/.claude/projects/<project>/<sid>.jsonl` for previews — large files. Use `history.jsonl` for the preview string; the full session only if the user actively opens it via `claude --resume`.
 - ❌ Output > top-5 — the user will not scan more.
-- ❌ Scoring without recency decay — year-old sessions drown out recent relevant ones.
+- ❌ Ranking without recency — year-old sessions drown out recent relevant ones.
 - ❌ Skipping dedupe by sid — the same session lands in Prong A AND Prong B → noise.

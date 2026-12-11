@@ -91,7 +91,7 @@ Any other Claude Code project can pull from this vault without duplicating conte
 ## Wiki Knowledge Base
 Path: ~/path/to/vault
 
-1. Read wiki/hot.md first (~500 words recent)
+1. Read wiki/hot.md first (≤800 words)
 2. If not enough → wiki/index.md (full catalog)
 3. Domain specifics → wiki/<domain>/_index.md
 4. Only then individual pages

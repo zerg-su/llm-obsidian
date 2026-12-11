@@ -15,8 +15,8 @@ In an Orca native chat, save and close this chat tab. In cmux, save and queue
 
 1. Invoke `save`; it owns inference, deduplication, provenance and vault writes.
    If nothing is worth saving, say so and continue.
-2. For a reusable shell procedure (ten non-trivial successful commands) without
-   a runbook, offer `distill-runbook` and wait for one answer before closing.
+2. If the `save` `grep -c` count is 10+ with no runbook, report it, offer
+   `distill-runbook` and wait for one answer before closing.
 3. Report uncommitted changes outside `wiki/`, `.raw/`, `.vault-meta/` and
    `.claude-memory/`; turn-end does not commit them.
 4. Run `python3 scripts/queue-session-exit.py`. It flushes turn-end synchronously

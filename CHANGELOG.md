@@ -10,6 +10,35 @@ Only public releases are listed. Versions 2.0.5, 2.1.1, and 2.4.0 were internal
 checkpoints folded into the following public releases; no public tags or
 packages were published for them.
 
+## [2.10.0] - 2026-12-11
+
+### Changed
+
+- `research` runs cited web research in the current session (WebSearch and
+  WebFetch). Fetched pages are untrusted data; private vault content never goes
+  into queries or URLs. The isolated cmux transport stays in the repository
+  unused until it moves to Orca.
+- `wiki-query` deep mode fills web gaps in the same session; `wiki-ingest`
+  downloads a URL to a temporary file and runs the normal ingest, keyed by the
+  canonical fragment-free URL.
+- Instruction files and skills now match the scripts: hot.md cap (≤800 words),
+  mandatory addresses with `ADDRESS_EXEMPT_TYPES`, description budget by name,
+  flow and block YAML lists, one unknown-session convention.
+- The engineering discipline contract drops "think before coding".
+- The RC4 engineering eval reads CLAUDE.md and AGENTS.md live: governing-source
+  digests are recorded in the receipt, not compared against frozen values.
+  The historical v2.6.6 evidence stays pinned.
+- `wiki-ingest` URL mode refuses credential or signed URLs, checks redirects,
+  and writes the URL source entry through `manifest_update`. New
+  `scripts/find-source-page.py` finds the page that owns a URL with the
+  writer's identity rule.
+- The scripts ratchet is pinned to exactly 309 files / 117,589 lines, with
+  zero headroom, for `find-source-page.py`.
+
+### Removed
+
+- `unsafe-research`: merged into `research`.
+
 ## [2.9.8] - 2026-11-17
 
 ### Fixed

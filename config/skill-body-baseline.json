@@ -17,18 +17,18 @@
       "token_estimate": 1018
     },
     "backlog": {
-      "body_bytes": 6345,
-      "body_lines": 194,
-      "closure_bytes": 6345,
-      "closure_token_estimate": 1587,
-      "token_estimate": 1587
+      "body_bytes": 6180,
+      "body_lines": 193,
+      "closure_bytes": 6180,
+      "closure_token_estimate": 1545,
+      "token_estimate": 1545
     },
     "canvas": {
-      "body_bytes": 9555,
-      "body_lines": 283,
-      "closure_bytes": 18286,
-      "closure_token_estimate": 4572,
-      "token_estimate": 2389
+      "body_bytes": 7645,
+      "body_lines": 217,
+      "closure_bytes": 16376,
+      "closure_token_estimate": 4094,
+      "token_estimate": 1912
     },
     "clarify": {
       "body_bytes": 1627,
@@ -38,11 +38,11 @@
       "token_estimate": 407
     },
     "close": {
-      "body_bytes": 1921,
+      "body_bytes": 1898,
       "body_lines": 30,
-      "closure_bytes": 3298,
-      "closure_token_estimate": 825,
-      "token_estimate": 481
+      "closure_bytes": 3275,
+      "closure_token_estimate": 819,
+      "token_estimate": 475
     },
     "codebase-design": {
       "body_bytes": 1731,
@@ -52,11 +52,11 @@
       "token_estimate": 433
     },
     "daily": {
-      "body_bytes": 3839,
-      "body_lines": 98,
-      "closure_bytes": 3839,
-      "closure_token_estimate": 960,
-      "token_estimate": 960
+      "body_bytes": 3733,
+      "body_lines": 96,
+      "closure_bytes": 3733,
+      "closure_token_estimate": 934,
+      "token_estimate": 934
     },
     "debug": {
       "body_bytes": 1163,
@@ -73,11 +73,11 @@
       "token_estimate": 1248
     },
     "defuddle": {
-      "body_bytes": 2665,
-      "body_lines": 84,
-      "closure_bytes": 2665,
-      "closure_token_estimate": 667,
-      "token_estimate": 667
+      "body_bytes": 1704,
+      "body_lines": 43,
+      "closure_bytes": 1704,
+      "closure_token_estimate": 426,
+      "token_estimate": 426
     },
     "design": {
       "body_bytes": 944,
@@ -87,11 +87,11 @@
       "token_estimate": 236
     },
     "dispatch": {
-      "body_bytes": 11635,
-      "body_lines": 184,
-      "closure_bytes": 11635,
-      "closure_token_estimate": 2909,
-      "token_estimate": 2909
+      "body_bytes": 11613,
+      "body_lines": 183,
+      "closure_bytes": 11613,
+      "closure_token_estimate": 2904,
+      "token_estimate": 2904
     },
     "distill-runbook": {
       "body_bytes": 4343,
@@ -101,32 +101,32 @@
       "token_estimate": 1086
     },
     "draft": {
-      "body_bytes": 7840,
-      "body_lines": 202,
-      "closure_bytes": 7840,
-      "closure_token_estimate": 1960,
-      "token_estimate": 1960
+      "body_bytes": 6321,
+      "body_lines": 165,
+      "closure_bytes": 6321,
+      "closure_token_estimate": 1581,
+      "token_estimate": 1581
     },
     "drilldown": {
       "body_bytes": 2948,
       "body_lines": 46,
-      "token_estimate": 737,
       "closure_bytes": 6966,
-      "closure_token_estimate": 1742
+      "closure_token_estimate": 1742,
+      "token_estimate": 737
     },
     "find-session": {
-      "body_bytes": 6483,
-      "body_lines": 185,
-      "closure_bytes": 6483,
-      "closure_token_estimate": 1621,
-      "token_estimate": 1621
+      "body_bytes": 6293,
+      "body_lines": 176,
+      "closure_bytes": 6293,
+      "closure_token_estimate": 1574,
+      "token_estimate": 1574
     },
     "implementation-plan": {
-      "body_bytes": 4846,
+      "body_bytes": 4805,
       "body_lines": 89,
-      "closure_bytes": 4846,
-      "closure_token_estimate": 1212,
-      "token_estimate": 1212
+      "closure_bytes": 4805,
+      "closure_token_estimate": 1202,
+      "token_estimate": 1202
     },
     "improve-skills": {
       "body_bytes": 4319,
@@ -143,11 +143,11 @@
       "token_estimate": 616
     },
     "learn": {
-      "body_bytes": 11059,
+      "body_bytes": 11011,
       "body_lines": 157,
-      "closure_bytes": 11059,
-      "closure_token_estimate": 2765,
-      "token_estimate": 2765
+      "closure_bytes": 11011,
+      "closure_token_estimate": 2753,
+      "token_estimate": 2753
     },
     "mutation-testing": {
       "body_bytes": 5182,
@@ -164,11 +164,18 @@
       "token_estimate": 1376
     },
     "obsidian-markdown": {
-      "body_bytes": 5393,
-      "body_lines": 226,
-      "closure_bytes": 5393,
-      "closure_token_estimate": 1349,
-      "token_estimate": 1349
+      "body_bytes": 5350,
+      "body_lines": 225,
+      "closure_bytes": 5350,
+      "closure_token_estimate": 1338,
+      "token_estimate": 1338
+    },
+    "orca-open-session": {
+      "body_bytes": 2825,
+      "body_lines": 40,
+      "closure_bytes": 8765,
+      "closure_token_estimate": 2192,
+      "token_estimate": 707
     },
     "plain-talk": {
       "body_bytes": 1851,
@@ -192,11 +199,11 @@
       "token_estimate": 1173
     },
     "research": {
-      "body_bytes": 1183,
-      "body_lines": 25,
-      "closure_bytes": 1183,
-      "closure_token_estimate": 296,
-      "token_estimate": 296
+      "body_bytes": 1469,
+      "body_lines": 33,
+      "closure_bytes": 1469,
+      "closure_token_estimate": 368,
+      "token_estimate": 368
     },
     "resolve-conflict": {
       "body_bytes": 739,
@@ -206,25 +213,25 @@
       "token_estimate": 185
     },
     "review": {
-      "body_bytes": 4829,
-      "body_lines": 89,
-      "closure_bytes": 4829,
-      "closure_token_estimate": 1208,
-      "token_estimate": 1208
+      "body_bytes": 4045,
+      "body_lines": 76,
+      "closure_bytes": 4045,
+      "closure_token_estimate": 1012,
+      "token_estimate": 1012
     },
     "save": {
-      "body_bytes": 12252,
+      "body_bytes": 12195,
       "body_lines": 250,
-      "closure_bytes": 12252,
-      "closure_token_estimate": 3063,
-      "token_estimate": 3063
+      "closure_bytes": 12195,
+      "closure_token_estimate": 3049,
+      "token_estimate": 3049
     },
     "save-plan": {
-      "body_bytes": 5540,
+      "body_bytes": 5457,
       "body_lines": 148,
-      "closure_bytes": 5540,
-      "closure_token_estimate": 1385,
-      "token_estimate": 1385
+      "closure_bytes": 5457,
+      "closure_token_estimate": 1365,
+      "token_estimate": 1365
     },
     "split": {
       "body_bytes": 4009,
@@ -247,13 +254,6 @@
       "closure_token_estimate": 1804,
       "token_estimate": 609
     },
-    "unsafe-research": {
-      "body_bytes": 1497,
-      "body_lines": 35,
-      "closure_bytes": 1497,
-      "closure_token_estimate": 375,
-      "token_estimate": 375
-    },
     "vault-repair": {
       "body_bytes": 1477,
       "body_lines": 35,
@@ -262,46 +262,39 @@
       "token_estimate": 370
     },
     "wiki": {
-      "body_bytes": 3125,
+      "body_bytes": 3120,
       "body_lines": 96,
-      "closure_bytes": 16471,
-      "closure_token_estimate": 4118,
-      "token_estimate": 782
+      "closure_bytes": 16466,
+      "closure_token_estimate": 4117,
+      "token_estimate": 780
     },
     "wiki-fold": {
-      "body_bytes": 2358,
-      "body_lines": 58,
-      "closure_bytes": 2358,
-      "closure_token_estimate": 590,
-      "token_estimate": 590
+      "body_bytes": 2268,
+      "body_lines": 56,
+      "closure_bytes": 2268,
+      "closure_token_estimate": 567,
+      "token_estimate": 567
     },
     "wiki-ingest": {
-      "body_bytes": 16189,
-      "body_lines": 320,
-      "closure_bytes": 21874,
-      "closure_token_estimate": 5469,
-      "token_estimate": 4048
+      "body_bytes": 17071,
+      "body_lines": 324,
+      "closure_bytes": 22756,
+      "closure_token_estimate": 5689,
+      "token_estimate": 4268
     },
     "wiki-lint": {
-      "body_bytes": 12905,
+      "body_bytes": 12848,
       "body_lines": 226,
-      "closure_bytes": 25148,
-      "closure_token_estimate": 6287,
-      "token_estimate": 3227
+      "closure_bytes": 24200,
+      "closure_token_estimate": 6050,
+      "token_estimate": 3212
     },
     "wiki-query": {
-      "body_bytes": 7322,
-      "body_lines": 203,
-      "closure_bytes": 7322,
-      "closure_token_estimate": 1831,
-      "token_estimate": 1831
-    },
-    "orca-open-session": {
-      "body_bytes": 2825,
-      "body_lines": 40,
-      "closure_bytes": 8765,
-      "closure_token_estimate": 2192,
-      "token_estimate": 707
+      "body_bytes": 6959,
+      "body_lines": 193,
+      "closure_bytes": 6959,
+      "closure_token_estimate": 1740,
+      "token_estimate": 1740
     }
   }
 }

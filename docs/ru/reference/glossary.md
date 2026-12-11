@@ -28,7 +28,7 @@
 | Review round | Frozen-HEAD независимая проверка и verify; ещё не task completion |
 | Finding | Typed severity/evidence/recommendation/verification gap |
 | Reap | Coordinator-owned финальная transaction после approved result/review |
-| Protected research | Networked fetch без vault + networkless synthesis validated artifact |
+| Protected research | Networked fetch без vault + networkless synthesis validated artifact; не используется до переноса транспорта на Orca |
 | Unsafe research | Явно разрешённый single-context web flow; не fallback |
 | Derived state | Перестраиваемые indexes/caches в `.vault-meta/`; не hand-edit |
 | Exact HEAD | Один Git commit, к которому относятся все release evidence |

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Marketplace for llm-obsidian: an Obsidian second brain with restartable Claude/Codex workflows.",
-    "version": "2.9.8"
+    "version": "2.10.0"
   },
   "plugins": [
     {
@@ -16,8 +16,8 @@
         "repo": "zerg-su/llm-obsidian",
         "ref": "main"
       },
-      "description": "Wiki skills, hybrid retrieval, protected research, DragonScale memory, and harness-owned Claude/Codex orchestration.",
-      "version": "2.9.8",
+      "description": "Wiki skills, hybrid retrieval, cited web research, DragonScale memory, and harness-owned Claude/Codex orchestration.",
+      "version": "2.10.0",
       "author": {
         "name": "zerg-su",
         "url": "https://github.com/zerg-su"

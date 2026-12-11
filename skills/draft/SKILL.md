@@ -173,9 +173,3 @@ Claude does NOT post.
 - ❌ Auto-posting anywhere (API, MCP write tools, CLI) — the skill is an ADVISOR; the user posts.
 - ❌ A single variant instead of 2-3 — the point is alternatives. Minimum 2.
 - ❌ Copying the source text verbatim as a "reply variant" — that is echo, not drafting.
-- ❌ Dumping 10 wiki references instead of top-3 non-obvious historical hints — noise.
-- ❌ Skipping the redaction pass — internal jargon leaks to an external audience.
-- ❌ Including personal tooling / local environment details — irrelevant to the recipient.
-- ❌ Including `[[wikilinks]]` — broken render outside Obsidian.
-- ❌ Inventing target dates the user did not give.
-- ❌ Variants differing by trivial wording — they must differ in SCOPE / TONE / STANCE.

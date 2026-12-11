@@ -218,20 +218,16 @@ Docling работает **до** LLM. Bootstrap заранее получает
 
 Подробности: [локальный ingest документов](docs/document-ingestion.md).
 
-## Защищённый research
+## Research
 
-Networked research разделён на два контекста:
+`research` ищет в web в текущей сессии и возвращает ответ, где у каждого
+web-утверждения указан URL. Скачанные страницы — untrusted data; приватный
+контент вольта в запросы и URL не попадает. Запись в вольт — только по явной
+просьбе через `/save`. Изолированный двухконтекстный транспорт
+(`scripts/research-isolation.py`) остаётся в репозитории, но не используется,
+пока не переедет с cmux на Orca.
 
-1. web-enabled fetcher без доступа к вольту;
-2. networkless synthesizer, который получает только validated artifact и явно выбранный контекст.
-
-Координатор валидирует результат с citations и выполняет единственную vault
-write. Persistent task lanes сохраняют provider context только внутри точной
-task/isolation domain, поэтому follow-up research не стартует с нуля. У каждой
-операции свежий scratch. `unsafe-research` — отдельный явно разрешаемый
-single-context escape hatch; он не является fallback защищённого режима.
-
-## 35 скиллов из коробки
+## Скиллы из коробки
 
 Claude вызывает их через plugin UI (`/skill`), Codex — через repo-local marketplace (`$llm-obsidian:skill`). Механика лежит в `skills/<name>/SKILL.md`, поэтому другой coding agent может следовать ей вручную.
 
@@ -240,7 +236,7 @@ Claude вызывает их через plugin UI (`/skill`), Codex — чере
 | **Ориентация и согласование** | `wiki` знакомит с вольтом; `clarify` проводит одно-вопросное интервью по требованиям и дизайну до реализации. |
 | **Capture и запись** | `save`, `save-plan`, `journal`, `backlog`, `daily`, `agenda` превращают разговоры и датированные дела в канонические данные. |
 | **Доступ к знаниям** | `wiki-query`, `find-session`, `orca-open-session`, `wiki-lint`, `wiki-fold` ищут, проверяют и компактно сворачивают историю. |
-| **Документы и web** | `wiki-ingest`, `defuddle`, `research`, `unsafe-research` нормализуют источники и явно разделяют trust domains. |
+| **Документы и web** | `wiki-ingest`, `defuddle`, `research` нормализуют источники и помечают web-контент как untrusted. |
 | **Инженерия** | `debug`, `tdd`, `design`, `prototype`, `resolve-conflict` дисциплинируют reasoning, а lifecycle остаётся у harness. |
 | **Мышление и коммуникация** | `draft` предлагает redacted-ответы; `learn` учит по заметкам; `distill-runbook` превращает sanitized shell history в исполняемую человеком процедуру. |
 | **Качество скиллов** | `improve-skills` явно проверяет invocation, information hierarchy, completion criteria и pruning, сохраняя поведение. |
@@ -391,7 +387,7 @@ Acceptance heartbeat хранит только stage/status/counters/timestamps.
 - **Linux имеет базовую script-level portability, но не full product support.** Core Python/Bash может работать, однако cmux/launchd-centered UX не обещан и не входит в release gate.
 - **Windows не поддерживается.**
 - **First-class runtimes — только Claude Code и Codex CLI.** Новый adapter имеет смысл лишь при сохранении тех же contracts/tests.
-- **cmux нужен для видимых dispatch/review/research lanes.** Wiki, retrieval, writer и большинство productivity skills работают без него.
+- **cmux нужен для видимых dispatch/review lanes.** Wiki, retrieval, writer и большинство productivity skills работают без него.
 - **Cross-model review не является формальной верификацией.**
 - **Mobile не основная рабочая поверхность.** Obsidian-файлы можно синхронизировать, но pipeline рассчитан на большие проекты с ноутбука.
 
@@ -401,6 +397,7 @@ Acceptance heartbeat хранит только stage/status/counters/timestamps.
 
 | Тема | Документ |
 |---|---|
+| Research без cmux и выравнивание скиллов в v2.10.0 | [Release notes v2.10.0](docs/releases/v2.10.0.md) |
 | Подтверждение хуков Codex и запись в кэш в v2.9.8 | [Release notes v2.9.8](docs/releases/v2.9.8.md) |
 | Полный путь от идеи и архитектуры до Work Item DAG и Harness | [Architecture Workflow v1](docs/architecture-workflow-v1.ru.md) |
 | Владение вводом Codex и завершение review в v2.9.2 | [Release notes v2.9.2](docs/releases/v2.9.2.md) |

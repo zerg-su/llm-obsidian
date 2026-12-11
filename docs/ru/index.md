@@ -31,7 +31,7 @@
 - [PipelineSpec v1: справочник DSL](pipeline-dsl.md)
 - [Pipeline для документации](documentation-pipeline.md)
 - [Wiki, retrieval и долговременная память](wiki-memory.md)
-- [Документы и защищённый research](documents-and-research.md)
+- [Документы, ingest и research](documents-and-research.md)
 - [Эксплуатация](operations.md)
 - [Разработка](development.md)
 - [Тестирование](testing.md)

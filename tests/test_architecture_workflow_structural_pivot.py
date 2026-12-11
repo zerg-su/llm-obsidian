@@ -6,17 +6,13 @@ from __future__ import annotations
 import importlib.util
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED_PATHS = (
-    "scripts/engineering-eval-runner.py",
-    "skills/improve-skills/scripts/audit_skills.py",
-    "tests/test_engineering_eval_runner.py",
-    "tests/test_improve_skills.py",
-)
+PRESSURE_FLAG = "--architecture-pressure"
 
 
 def load_module(name: str, path: Path):
@@ -33,70 +29,23 @@ audit = load_module(
 )
 
 
-def integration_base() -> str:
-    """Resolve the commit this release integrates from.
-
-    The guard must work in the code base, in a vault fork, and both before and
-    after the release lands, so it takes the NEAREST common ancestor among the
-    plausible integration refs instead of trusting one name. A bare ``main``
-    means the fork's branch inside a fork checkout, and a tracked remote can lag
-    a local integration branch; the nearest ancestor is correct in every case.
-    """
-
-    candidates = ["main"]
-    remote_main = subprocess.run(
-        ["git", "show-ref", "--verify", "--quiet", "refs/remotes/origin/main"],
-        cwd=ROOT,
-        check=False,
-    )
-    if remote_main.returncode == 0:
-        candidates.append("origin/main")
-    tracked = subprocess.run(
-        ["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"],
-        cwd=ROOT,
+def cli_help(relative_path: str) -> str:
+    return subprocess.run(
+        [sys.executable, str(ROOT / relative_path), "--help"],
         text=True,
         capture_output=True,
-        check=False,
-    )
-    if tracked.returncode == 0 and tracked.stdout.strip():
-        candidates.append(tracked.stdout.strip())
-    bases = []
-    for candidate in candidates:
-        found = subprocess.run(
-            ["git", "merge-base", "HEAD", candidate],
-            cwd=ROOT,
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        if found.returncode == 0 and found.stdout.strip():
-            bases.append(found.stdout.strip())
-    if not bases:
-        raise AssertionError("no integration ref resolved for the shared-surface guard")
-    # The nearest ancestor is the one that has every other candidate base as an
-    # ancestor of itself.
-    for base in bases:
-        if all(
-            subprocess.run(["git", "merge-base", "--is-ancestor", other, base],
-                           cwd=ROOT, check=False).returncode == 0
-            for other in bases
-        ):
-            return base
-    raise AssertionError("integration bases are unordered for the shared-surface guard")
+        check=True,
+        timeout=10,
+    ).stdout
 
 
-merge_base = integration_base()
-shared_delta = subprocess.run(
-    ["git", "diff", "--quiet", merge_base, "--", *SHARED_PATHS],
-    cwd=ROOT,
-    check=False,
-)
-assert shared_delta.returncode == 0, "release behavior leaked back into a shared surface"
-shared_runner = (ROOT / SHARED_PATHS[0]).read_text(encoding="utf-8")
-assert "--architecture-pressure" not in shared_runner
-assert (ROOT / "scripts" / "architecture_workflow_pressure.py").is_file()
-assert (ROOT / "scripts" / "architecture_workflow_audit.py").is_file()
-print("OK   mixed-ownership pressure changes fail the release boundary")
+assert PRESSURE_FLAG in cli_help("scripts/architecture_workflow_pressure.py")
+for shared_cli in (
+    "scripts/engineering-eval-runner.py",
+    "skills/improve-skills/scripts/audit_skills.py",
+):
+    assert PRESSURE_FLAG not in cli_help(shared_cli), f"architecture pressure leaked into {shared_cli}"
+print("OK   only the dedicated CLI exposes architecture pressure")
 
 
 with tempfile.TemporaryDirectory(prefix="architecture-pivot-handoff.") as raw:

@@ -2,7 +2,7 @@
 type: meta
 title: "Operation Log"
 created: 2026-07-05
-updated: 2026-11-20
+updated: 2026-12-11
 tags:
   - meta
   - log
@@ -27,6 +27,14 @@ Append-only. Новые записи добавляются СВЕРХУ. Про
 
 ---
 
+## [2026-12-11] update | daily-pipeline-guide
+- `research` перенесён из раздела «требует cmux» в «Продуктивность».
+
+## [2026-12-11] update | daily-pipeline-guide
+- `/unsafe-research` объединён с `/research` (web research в текущей сессии).
+
+## [2026-12-11] update | getting-started
+- Убрана строка `/unsafe-research`: скилл слит с `/research` (изоляция снята до переноса на Orca).
 ## [2026-11-20] save | Orca — возможности и штатные скиллы для ShinraCore
 
 `c-000133` [[Orca — возможности и штатные скиллы для ShinraCore]]. Первый срез Orca 1.4.264 в песочнице Lair. Сопоставлены руководство CLI, 11 встроенных скиллов, обнаружение установки и статус хуков. Зафиксированы подтверждённые интерфейсы и проверки, нужные перед упрощением Harness и выбором хранилища задач.

@@ -47,14 +47,15 @@ stale or belong to a different live thread.
 
 ## Core rules
 
-1. The vault is `wiki/`. External sources are READ-ONLY; write only into this
-   vault.
+1. The vault is `wiki/`. External sources (`.raw/`, URLs during ingest) are
+   read-only. Edit other repositories only when the user's task asks for it.
 2. Agent-driven `wiki/` page mutations and `.raw/.manifest.json` merges go
    through `scripts/vault-write.py` (single JSON transaction, optimistic hash
    for updates, deterministic log/hot caps). Never edit log/hot directly.
 3. Every page carries frontmatter: `type`, `status`, `created`, `updated`,
-   `tags`, `sessions` (provenance), and a DragonScale `address: c-NNNNNN`
-   allocated via `./scripts/allocate-address.sh`.
+   `tags`, `sessions` (provenance). Content pages also carry a DragonScale
+   `address: c-NNNNNN` allocated via `./scripts/allocate-address.sh`; the
+   service types in `ADDRESS_EXEMPT_TYPES` are exempt.
 4. Wikilinks are `[[Page Name]]` — file names are vault-unique, no paths.
 5. Search before writing: `scripts/retrieve.py "<query>" --top 5 --json`
    (section-level sparse by default, optional local bge-m3). Merge into existing pages instead of
@@ -65,8 +66,8 @@ stale or belong to a different live thread.
 7. Validation: `scripts/validate-vault.py --summary` (caps, frontmatter,
    plans lifecycle). Tests: `make test` (hermetic, no network).
 
-Engineering discipline: think before coding; simplicity first; surgical changes;
-goal/evidence discipline—local green is not task completion.
+Engineering discipline: simplicity first; surgical changes; goal/evidence
+discipline—local green is not task completion.
 
 ## Failure-to-repair
 
@@ -98,7 +99,7 @@ validates, scoped-commits vault-owned paths, and schedules fingerprinted dense r
 when needed without blocking Stop. Stdlib `fcntl` locks serialize both paths.
 Validation failure blocks the commit and leaves the tree
 dirty; a blocked turn-end is reported to the session as a `systemMessage`
-rather than only logged. `/close` cannot rely on Stop, because its queued
+and logged. `/close` cannot rely on Stop, because its queued
 `/exit` wins that race, so `scripts/queue-session-exit.py` runs the same
 pipeline synchronously and refuses to queue an exit while it is blocked. Memory backup is disabled unless `CLAUDE_MEMORY_DIR` is explicitly set or
 `.vault-meta/memory-backup.json` enables a source (start from
@@ -123,8 +124,8 @@ MCP/API-native timeout parameter when the tool exposes one.
 D-265-EPH-01 permits `claude -p` only inside a registered code-owned ephemeral
 adapter for bounded review/schema work after subscription preflight, fixed argv
 compilation, minimal context, schema validation, bounded capability checks, and
-durable receipts. Arbitrary direct print-mode reviewer/dispatch commands remain
-forbidden. Continuable work and any interactive capability still require a
+durable receipts. Arbitrary direct print-mode reviewer/dispatch commands are
+forbidden. Continuable work and any interactive capability require a
 visible Claude Code session in a cmux split; an ephemeral failure never triggers
 a hidden interactive or paid/provider fallback.
 

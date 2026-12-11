@@ -147,9 +147,9 @@ Do NOT update `wiki/hot.md` — plans are not "recent context" worth caching.
 |---|---|
 | No plan discussed in this conversation | Ask user to paste / describe what to save. Do not invent content. |
 | Multiple plan candidates | Ask user which one (offer first H1 of each). |
-| current session id is `unknown` | Use `manual-<YYYYMMDDHHMMSS>` so the field is never empty. |
+| current session id is `unknown` | Record `unknown` (what `current-session-id.sh` returns). |
 | `wiki/plans/` directory missing | Create it (`mkdir -p wiki/plans`) and proceed. |
-| `allocate-address.sh` fails | Stop and report; strict schema forbids creating a post-rollout plan without its reserved address. |
+| `allocate-address.sh` fails | Stop and report. |
 | Plan content empty (e.g., user said "save plan" with nothing discussed) | Refuse — ask user to provide plan first. |
 
 ## Schema reference

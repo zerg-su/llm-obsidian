@@ -27,7 +27,7 @@ Determine the best type from the conversation content:
 | decision | wiki/decisions/ | Architectural, project, or strategic decision that was made |
 | session | wiki/meta/sessions/ | Full session summary: captures everything discussed |
 
-If the user specifies a type, use that. If not, pick the best fit based on the content. When in doubt, use `synthesis`.
+If the user specifies a type, use that. If not, pick the best fit based on the content.
 
 ---
 
@@ -117,7 +117,7 @@ For an existing page use `"op":"update"` and include the previously captured `"e
 After the batch returns:
 
 - **Confirm**: "Saved as [[Note Title]] in wiki/[folder]/."
-- **Runbook nudge**: if this session ran a meaningful shell procedure (≥10 non-trivial successful commands in `.vault-meta/command-log.jsonl` for the current session — spot-check with `SESSION_ID=$(./scripts/current-session-id.sh); grep -c "$SESSION_ID" .vault-meta/command-log.jsonl` mentally, no need for exact counts) and no runbook was filed, append one line: «В сессии была содержательная shell-процедура — /distill-runbook может сделать из неё ранбук.»
+- **Runbook nudge**: if this session ran a meaningful shell procedure (≥10 non-trivial successful commands in `.vault-meta/command-log.jsonl` for the current session — run `SESSION_ID=$(./scripts/current-session-id.sh); grep -c "$SESSION_ID" .vault-meta/command-log.jsonl` and report the number) and no runbook was filed, append one line: «В сессии была содержательная shell-процедура (N команд) — /distill-runbook может сделать из неё ранбук.»
 
 ---
 

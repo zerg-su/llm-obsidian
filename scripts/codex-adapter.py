@@ -85,7 +85,7 @@ def codex_plugin_text(repo_root: Path) -> str:
             "shortDescription": "Obsidian LLM wiki workflows for Codex",
             "longDescription": (
                 "A self-organizing Obsidian vault companion for Codex: ingest "
-                "sources, run protected research, query and file durable "
+                "sources, run cited web research, query and file durable "
                 "knowledge, and coordinate restartable task and review workflows."
             ),
             "developerName": "zerg-su",

@@ -707,6 +707,13 @@ zero headroom. GUI tab closure is skill-owned and requires separate live proof.
 The live-tested Orca tab-close bridge measures exactly 308 Python files /
 117,559 lines, with zero headroom. Node RPC bridges are verified by their
 hermetic transport suites and live isolated-session evidence.
+
+Version 2.10.0 runs research in the current session. URL ingest needs the
+writer's exact source-page owner lookup, so one production script,
+``scripts/find-source-page.py``, reuses ``source_page_identity`` with the
+writer's file filters; ``tests/test_find_source_page.py`` covers it. The RC4
+eval runner drops its frozen governing-source digests and catalogue copy.
+The measured contour is exactly 309 files / 117,589 lines with zero headroom.
 """
 
 from __future__ import annotations
@@ -717,12 +724,12 @@ from pathlib import Path
 #: Maximum tracked Python files under ``scripts/`` for the generic review
 #: target candidate. The six new owners and their boundaries are justified in
 #: the module history above.
-SCRIPT_FILE_CEILING = 308
+SCRIPT_FILE_CEILING = 309
 
 #: Maximum total lines across those files. This is the measured exact candidate
 #: after the 2.9.0 runtime/auth integration, U-R10 binding and cmux I/O, and the
 #: drilldown renderer, with zero headroom.
-SCRIPT_LINE_CEILING = 117_559
+SCRIPT_LINE_CEILING = 117_589
 
 
 def measure(scripts_dir: Path) -> tuple[int, int]:

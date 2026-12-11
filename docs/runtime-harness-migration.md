@@ -67,13 +67,12 @@ There are no compatibility aliases for removed public skills:
 | task-side reap sender | `reap`; Wiki Summary delivery is internal transport |
 | autonomous protected-research skill | `research` |
 
-The public workflow set is `dispatch`, `review`, `research`,
-`unsafe-research`, and `reap`. Simple review is one same-model holistic lane by
+The public workflow set is `dispatch`, `review`, and `reap`; `research` runs
+in the current session until the isolated transport moves to Orca. Simple review is one same-model holistic lane by
 default. Deep review keeps independent axes. Cross-model routing and registered
-model-alias overrides are explicit. Protected `research` uses a minimal
+model-alias overrides are explicit. The dormant protected `research` workflow uses a minimal
 ContextPacket, a vaultless networked fetch lane, a networkless synth lane, and a
-coordinator-owned vault write. `unsafe-research` is an explicit single-context
-escape hatch and never a fallback.
+coordinator-owned vault write.
 
 ## Operation recovery
 
