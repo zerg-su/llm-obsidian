@@ -397,6 +397,7 @@ Acceptance heartbeat хранит только stage/status/counters/timestamps.
 
 | Тема | Документ |
 |---|---|
+| Research без cmux и выравнивание скиллов в v2.10.0 | [Release notes v2.10.0](docs/releases/v2.10.0.md) |
 | Подтверждение хуков Codex и запись в кэш в v2.9.8 | [Release notes v2.9.8](docs/releases/v2.9.8.md) |
 | Полный путь от идеи и архитектуры до Work Item DAG и Harness | [Architecture Workflow v1](docs/architecture-workflow-v1.ru.md) |
 | Владение вводом Codex и завершение review в v2.9.2 | [Release notes v2.9.2](docs/releases/v2.9.2.md) |
