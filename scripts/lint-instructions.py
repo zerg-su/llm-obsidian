@@ -10,12 +10,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTECTED_WEB_SKILLS = ("research", "wiki-ingest", "wiki-query")
+# Skills that must not expose WebSearch/WebFetch. Empty while web research runs
+# in the current session; refill when the isolated transport moves to Orca.
+PROTECTED_WEB_SKILLS: tuple[str, ...] = ()
 WRITER_REQUIRED_SKILLS = ("agenda", "daily", "journal")
 LEGACY_PUBLIC_SKILLS = ("reap-send",)
 ENGINEERING_DISCIPLINE_PATTERN = re.compile(
-    r"^(?:- )?Engineering discipline: think before coding; simplicity first; "
-    r"surgical changes;(?: |\n)goal/evidence discipline—local green is not task "
+    r"^(?:- )?Engineering discipline: simplicity first; surgical changes;"
+    r"(?: |\n)goal/evidence(?: |\n)discipline—local green is not task "
     r"completion\.$",
     re.MULTILINE,
 )

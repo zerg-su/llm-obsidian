@@ -72,8 +72,8 @@ assert any("feedback_no_claude_p_headless.md" in issue for issue in issues)
 print("OK   finalization and ephemeral policy drift detected")
 
 discipline = (
-    "Engineering discipline: think before coding; simplicity first; surgical "
-    "changes; goal/evidence discipline—local green is not task completion."
+    "Engineering discipline: simplicity first; surgical changes; "
+    "goal/evidence discipline—local green is not task completion."
 )
 assert module.engineering_discipline_issues(discipline, discipline) == []
 bullet_contract = f"- {discipline}\n  Continuation without weakening."
@@ -91,7 +91,6 @@ benign_prior = (
 assert module.engineering_discipline_issues(benign_prior, discipline) == []
 for surface in ("AGENTS.md", "CLAUDE.md"):
     for principle in (
-        "think before coding",
         "simplicity first",
         "surgical changes",
         "goal/evidence discipline",
@@ -108,7 +107,7 @@ for surface in ("AGENTS.md", "CLAUDE.md"):
             issues,
         )
 for drift in (
-    "Do not think before coding; simplicity first is optional.",
+    "Simplicity first is optional; surgical changes are advisory.",
     discipline + "\n" + discipline,
     discipline.replace("Engineering discipline:", "Engineering suggestions:"),
 ):

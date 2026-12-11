@@ -2,7 +2,7 @@
 type: meta
 title: "daily-pipeline-guide"
 created: 2026-07-05
-updated: 2026-09-29
+updated: 2026-12-11
 tags:
   - meta
   - guide
@@ -18,6 +18,7 @@ sessions:
   - 019f6ddd-d07e-7a30-b018-f6358753fb91
   - 019fab00-3160-7380-8920-4b20183afb76
   - 01a00f72-9924-7b20-bfdb-b2f34d433f9b
+  - 279c5d34-fb25-47a3-8661-2b5a910e3032
 ---
 
 # Daily Pipeline Guide
@@ -37,9 +38,8 @@ sessions:
 - **save** — зафиксировать вывод текущего разговора страницей + bookkeeping.
 - **save-plan** — зафайлить план из разговора в `wiki/plans/` без исполнения.
 - **close** — save + аккуратно выйти из сессии.
-- **unsafe-research** — только по явному запросу: один vault-aware web-контекст с предупреждением о риске.
 - **canvas** — визуальные канвасы: изображения, страницы, PDF.
-- **defuddle** — очистить сохранённый локальный HTML; URL обрабатывает защищённый wiki-ingest.
+- **defuddle** — очистить сохранённый локальный HTML; URL обрабатывает wiki-ingest.
 
 ### Согласование
 
@@ -55,12 +55,12 @@ sessions:
 - **draft** — 2-3 варианта ответа для внешней коммуникации, с redaction-проходом.
 - **distill-runbook** — команды сессии → copy-paste ранбук (работает без ИИ).
 - **learn** — интерактивный тьютор по материалам вольта: study/quiz/practice.
+- **research** — web research с цитатами в текущей сессии; без темы — frontier-кандидаты из вики; запись только через `/save`.
 
 ### Оркестрация (требует cmux)
 
 - **dispatch** — approved plan → видимый task split/workspace + git worktree через code-owned harness.
 - **review** — единый simple/deep review для dispatched task или текущего checkout; поддерживает cross-model и model aliases.
-- **research** — защищённый research: vaultless network fetch → networkless synthesis → coordinator-owned запись.
 - **reap** — собрать typed Wiki Summary завершённого task и закрыть его точный lifecycle.
 
 ### Инженерная работа

@@ -2,7 +2,7 @@
 type: meta
 title: "Operation Log"
 created: 2026-07-05
-updated: 2026-08-13
+updated: 2026-12-11
 tags:
   - meta
   - log
@@ -26,6 +26,15 @@ Append-only. Новые записи добавляются СВЕРХУ. Про
 Парсинг недавних записей: `grep "^## \[" wiki/log.md | head -10`
 
 ---
+
+## [2026-12-11] update | daily-pipeline-guide
+- `research` перенесён из раздела «требует cmux» в «Продуктивность».
+
+## [2026-12-11] update | daily-pipeline-guide
+- `/unsafe-research` объединён с `/research` (web research в текущей сессии).
+
+## [2026-12-11] update | getting-started
+- Убрана строка `/unsafe-research`: скилл слит с `/research` (изоляция снята до переноса на Orca).
 
 ## [2026-08-13] reap | rc64-autonomous-continuation-dogfood-r2
 

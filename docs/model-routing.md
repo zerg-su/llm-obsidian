@@ -23,8 +23,7 @@ runtime fails closed. There is no silent alias substitution or effort coercion.
 | Simple review | One provider-prefixed holistic lane on the selected route. With no override it inherits the exact current route; `--cross-model` selects the opposite runtime's simple profile. |
 | Deep review | Standalone, with no model/runtime override, this compiles independent `anthropic-holistic` and `openai-holistic` lanes on the configured deep routes. Inside a finalization lineage, cycles 1–3 compile only `finalization-primary` (Fable High). The exact third material failure freezes one packet for a single read-only `finalization-independent` review (Sol X-High); cycles 4–5 add that route only after an accepted structural-pivot receipt. Availability evidence does not authorize cycles 4–5. An explicit registered runtime/model override keeps both provider-prefixed intent and engineering lanes on that one model. |
 | Full review | Explicit `--full` only: four specialist lanes form the `{anthropic, openai} × {intent, engineering}` grid. Runtime/model overrides fail before launch and recommend single-model Deep; Full is never inferred. |
-| Protected research | Stay Codex-isolated. From Codex inherit current model/effort; from Claude use the central Codex route. |
-| Unsafe research | After an explicit unsafe request, inherit the full current route and security context; warn once and do not run a second synthesis. |
+| Research | Runs in the current session: inherit the current runtime, model and effort. The isolated Codex route (`protected-research`) is dormant until the transport moves to Orca; the `unsafe-research` role stays only for that transport. |
 | Other deep work | Inherit runtime/model and use the configured deep effort. |
 
 Review model overrides accept registered aliases (`sol`, `terra`, `opus`,

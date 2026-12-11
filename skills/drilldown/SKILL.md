@@ -2,7 +2,7 @@
 name: drilldown
 metadata:
   version: 1.0.0
-description: "Render metric drilldown HTML."
+description: "Render a static multi-panel HTML snapshot of several metrics for one object over one time window. Not for live dashboards or single numbers."
 allowed-tools: Read Write Bash
 ---
 

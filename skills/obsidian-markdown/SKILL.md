@@ -109,7 +109,7 @@ Rules:
 - Follow the target vault's schema. LLM Obsidian uses flat scalar properties
   plus structured provenance such as the required `sessions:` list.
 - Dates as `YYYY-MM-DD`, not `2026-04-08T00:00:00`.
-- Lists as `- item`, not inline `[a, b, c]`.
+- Flow (`tags: [a, b]`) and block (`- item`) lists are both valid; keep one style per file.
 - Wikilinks in YAML must be quoted: `"[[Page]]"`.
 - `tags` field: Obsidian reads this as the tag list, searchable in vault.
 
@@ -228,5 +228,4 @@ This sentence has a footnote.[^1]
 - Do not use `[link text](path/to/note.md)` for internal links: use `[[Note Name]]` instead.
 - Do not use HTML inside callouts: stick to Markdown.
 - Do not use `##` inside a callout body: headings don't render inside callouts.
-- Do not write `tags: [a, b, c]` inline in frontmatter: Obsidian prefers the list format.
 - Do not write ISO datetimes in frontmatter (`2026-04-08T00:00:00Z`): use `2026-04-08`.

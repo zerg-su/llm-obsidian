@@ -11,8 +11,7 @@ allowed-tools: Read Bash
 Defuddle extracts the article body from an HTML page as clean Markdown, dropping ads,
 cookie banners, navigation, related articles, footers, and share buttons.
 
-It runs on local files only. Fetching a URL here would pull untrusted web content into the
-vault-aware context; for a URL use `/wiki-ingest <URL>` (protected isolation flow) or `/research`.
+It runs on local files only. For a URL use `/wiki-ingest <URL>` or `/research`.
 Do not obtain a URL's content here —
 not with `defuddle <URL>`, `curl`/`wget`, or WebFetch. For a URL use `/wiki-ingest <URL>`.
 "It's the CLI, not WebFetch" is still fetching.

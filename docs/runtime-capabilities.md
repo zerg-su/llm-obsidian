@@ -210,6 +210,9 @@ hooks remain observability/guardrails rather than a security boundary.
 `ExitPlanMode` capture remains Claude-only because Codex exposes no equivalent
 tool event.
 
+> Not in use: `/research`, URL ingest and deep-query supplements now run in the
+> current session; this transport waits for the move from cmux to Orca.
+
 Protected web flows (`research`, URL ingest, and deep-query supplements)
 use one owner-scoped root operation with separate fetch and synth child
 operations. Fetch has web access without vault access; synthesis is networkless

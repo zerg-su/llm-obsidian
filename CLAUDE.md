@@ -3,10 +3,10 @@
 Этот репозиторий — одновременно Claude Code/Codex plugin и Obsidian-вольт. Открой каталог как вольт в Obsidian, работай с ним из Claude Code или Codex CLI, и вики будет расти по мере того как ты с чем-то сталкиваешься, что-то узнаёшь или планируешь.
 
 **Plugin name:** `llm-obsidian`
-**Skills:** `/wiki`, `/wiki-ingest`, `/wiki-query`, `/wiki-lint`, `/wiki-fold`, `/save`, `/save-plan`, `/close`, `/research`, `/unsafe-research` (explicit request only), `/canvas`, `/drilldown`, `/daily`, `/journal`, `/agenda`, `/backlog`, `/find-session`, `/orca-open-session`, `/draft`, `/distill-runbook`, `/tech-doc`, `/plain-talk`, `/learn`, `/defuddle`, `/clarify`, `/improve-skills` (explicit request only), `/dispatch`, `/split` (explicit request only), `/review`, `/reap`, `/debug`, `/tdd`, `/mutation-testing`, `/design`, `/architecture`, `/decompose`, `/prototype`, `/resolve-conflict`, `/vault-repair` (+ reference: obsidian-markdown, obsidian-bases)
+**Skills:** `/wiki`, `/wiki-ingest`, `/wiki-query`, `/wiki-lint`, `/wiki-fold`, `/save`, `/save-plan`, `/close`, `/research`, `/canvas`, `/drilldown`, `/daily`, `/journal`, `/agenda`, `/backlog`, `/find-session`, `/orca-open-session`, `/draft`, `/distill-runbook`, `/tech-doc`, `/plain-talk`, `/learn`, `/defuddle`, `/clarify`, `/improve-skills` (explicit request only), `/dispatch`, `/split` (explicit request only), `/review`, `/reap`, `/debug`, `/tdd`, `/mutation-testing`, `/design`, `/codebase-design`, `/implementation-plan`, `/architecture`, `/decompose`, `/prototype`, `/resolve-conflict`, `/vault-repair` (+ reference: obsidian-markdown, obsidian-bases)
 **Vault path:** этот каталог (открывать в Obsidian напрямую)
 
-> Этот файл — шаблон. После установки перепиши разделы «Назначение» и «Источники» под себя: чем конкретнее описан твой use case, тем лучше ассистент работает с вольтом.
+> Этот файл — шаблон. После установки перепиши раздел «Назначение» под себя: чем конкретнее описан твой use case, тем лучше ассистент работает с вольтом.
 
 ## Назначение вольта
 
@@ -19,7 +19,7 @@
 wiki/                # сама вики
 ├── index.md         # каталог
 ├── log.md           # лог операций (append-only, новые записи сверху)
-├── hot.md           # ~500-словный кэш свежего контекста, грузится SessionStart-хуком
+├── hot.md           # кэш свежего контекста (≤800 слов), грузится SessionStart-хуком
 ├── overview.md      # executive summary вольта
 ├── getting-started.md
 │
@@ -43,7 +43,7 @@ wiki/                # сама вики
 skills/, scripts/, bin/, tests/, hooks/   # код плагина (вендорнут в этот репо)
 ```
 
-**Любой внешний источник read-only. Записываем только в этот вольт.**
+**Внешние источники (`.raw/`, URL при ingest) — read-only. `wiki/` меняется только через `scripts/vault-write.py`. Правки в другие репозитории — только по явной задаче пользователя.**
 
 ## Конвенции записи
 
@@ -68,13 +68,13 @@ skills/, scripts/, bin/, tests/, hooks/   # код плагина (вендор�
 - **`UserPromptSubmit`**: skill-router — мягкие подсказки скиллов по `.claude/skill-rules.json`.
 - **`PostToolUse[Bash|exec_command|shell|unified_exec]`**: строгая нормализация и санитизированный лог команд в `.vault-meta/command-log.jsonl`; provenance и execution session хранятся раздельно (сырьё для /distill-runbook).
 - **`PostToolUse[ExitPlanMode]`**: `plan-capture.sh` — каждый approved план → `wiki/plans/`.
-- **`Stop`**: shell-wrapper → `stop-hook.py`: transaction recovery → reindex → section sparse ensure → fingerprinted deferred-dense marker/worker → opt-in memory backup → strict validate → scoped commit (legacy BM25 индекс пока тоже self-heal'ится для compatibility). Stop не ждёт embeddings; dense worker сериализован отдельным `fcntl` lock, а hybrid до его завершения деградирует в sparse. Validation failure или небезопасный memory snapshot блокирует commit — и такой заблокированный turn-end теперь виден в сессии как `systemMessage`, а не только в `.vault-meta/stop-hook-last.log`. Required budget по умолчанию 60s; override: `LLM_OBSIDIAN_STOP_REQUIRED_TIMEOUT_SEC` (1–600s). Ожидание pipeline-lock по умолчанию 2s; override: `LLM_OBSIDIAN_STOP_LOCK_TIMEOUT_SEC` (1–600s) — `/close` поднимает его, чтобы синхронный turn-end не сдался на busy-локе. Memory backup не угадывает пути: только `CLAUDE_MEMORY_DIR` или локальный `.vault-meta/memory-backup.json` из `config/memory-backup.example.json`.
+- **`Stop`**: shell-wrapper → `stop-hook.py`: transaction recovery → reindex → section sparse ensure → fingerprinted deferred-dense marker/worker → opt-in memory backup → strict validate → scoped commit (legacy BM25 индекс пока тоже self-heal'ится для compatibility). Stop не ждёт embeddings; dense worker сериализован отдельным `fcntl` lock, а hybrid до его завершения деградирует в sparse. Validation failure или небезопасный memory snapshot блокирует commit; заблокированный turn-end приходит в сессию как `systemMessage`, подробности — в `.vault-meta/stop-hook-last.log`. Required budget по умолчанию 60s; override: `LLM_OBSIDIAN_STOP_REQUIRED_TIMEOUT_SEC` (1–600s). Ожидание pipeline-lock по умолчанию 2s; override: `LLM_OBSIDIAN_STOP_LOCK_TIMEOUT_SEC` (1–600s) — `/close` поднимает его, чтобы синхронный turn-end не сдался на busy-локе. Memory backup не угадывает пути: только `CLAUDE_MEMORY_DIR` или локальный `.vault-meta/memory-backup.json` из `config/memory-backup.example.json`.
 - **Cross-runtime telemetry**: shared scripts пишут только content-free events (`op`, runtime/session, относительные paths, числовые counters) в gitignored `.vault-meta/pipeline-events.jsonl`. `pipeline-stats.py` показывает их отдельно от Claude-only history/transcript/hook статистики. Матрица: `docs/runtime-capabilities.md`.
 
 ## DragonScale механизмы (опциональные)
 
 1. **Fold operator** (M1): rollup лога в фолд-страницы (`wiki/folds/`), нудж каждые 64 записи.
-2. **Deterministic addresses** (M2): `c-NNNNNN` на каждой странице, счётчик в `.vault-meta/address-counter.txt`.
+2. **Deterministic addresses** (M2): `c-NNNNNN` на каждой контентной странице (служебные типы освобождены — `ADDRESS_EXEMPT_TYPES`), счётчик в `.vault-meta/address-counter.txt`.
 3. **Semantic tiling lint** (M3): через bge-m3 находит candidate-дубли. Требует `ollama serve`. Пороги: `.vault-meta/tiling-thresholds.json` (перекалибруй на своём вольте).
 4. **Boundary-first research** (M4): `/research` без темы предлагает frontier-кандидатов из самой вики.
 
@@ -113,7 +113,7 @@ entry в `~/.codex/hooks.json` и `~/.claude/settings.json`, делая backups
 
 ## Claude reviewer sessions
 
-D-265-EPH-01 разрешает `claude -p` только внутри registered code-owned ephemeral adapter для bounded review/schema work после subscription preflight, fixed argv compilation, minimal context, schema validation, bounded capability checks и durable receipts. Arbitrary direct print-mode review/dispatch остаётся запрещён; continuable work и interactive capabilities по-прежнему требуют видимую Claude Code-сессию в cmux split. Ephemeral failure не запускает hidden interactive, paid credits или provider fallback. Task executor запускается с выбранным рабочим permission mode; read-only reviewer — с locked-down `dontAsk` и точным tool allow-list. После утверждённого unattended-плана routine review/reap не спрашивают повторных подтверждений; blocking/scope drift эскалируются. Observer-only watchdog уведомляет после 15/20 минут без видимого прогресса, но не отправляет input и не останавливает агента. Завершённые фоновые процессы закрывают только собственный armed cmux surface; coordinator/workspace не закрываются.
+D-265-EPH-01 разрешает `claude -p` только внутри registered code-owned ephemeral adapter для bounded review/schema work после subscription preflight, fixed argv compilation, minimal context, schema validation, bounded capability checks и durable receipts. Arbitrary direct print-mode review/dispatch запрещён; continuable work и interactive capabilities требуют видимую Claude Code-сессию в cmux split. Ephemeral failure не запускает hidden interactive, paid credits или provider fallback. Task executor запускается с выбранным рабочим permission mode; read-only reviewer — с locked-down `dontAsk` и точным tool allow-list. После утверждённого unattended-плана routine review/reap не спрашивают повторных подтверждений; blocking/scope drift эскалируются. Observer-only watchdog уведомляет после 15/20 минут без видимого прогресса, но не отправляет input и не останавливает агента. Завершённые фоновые процессы закрывают только собственный armed cmux surface; coordinator/workspace не закрываются.
 
 Не прерывать интерактивный Claude-review, если видно, что он работает: spinner, меняются token counters, идут tool calls или обновляется экран. Ждать минимум 15 минут без видимого прогресса перед вмешательством. Через 20 минут без прогресса можно диагностировать состояние и попросить краткий статус/итог, но не делать ранний interrupt только потому, что review думает несколько минут.
 
@@ -121,7 +121,7 @@ D-265-EPH-01 разрешает `claude -p` только внутри registered
 
 - **Pre-flight**: write-skill перед действием задаёт до 3 уточняющих вопросов (только по пунктам, которые не резолвятся из prompt'а). Read-only скиллы — auto-skip.
 - **Failure-to-repair**: если repository-owned script/hook/skill/contract не выполняет документированное поведение, сначала contain + read-only diagnosis. Координатор чинит без дополнительного вопроса только repo-owned, локальный, воспроизводимый, обратимый дефект в уже согласованном scope, без пересечения с чужим dirty work и без новых permissions/dependencies/security/public API/migration/destructive/external effects; иначе один раз спрашивает пользователя. Затем: минимальный fix → regression test → relevant suite → повтор failed stage → продолжение с последней safe boundary без повтора внешнего эффекта. Фоновая задача сама решение не принимает: поднимает `mechanism-failure` и ждёт coordinator resolution. Stop hook остаётся fail-closed. Полный контракт: `docs/skill-references/failure-repair-contract.md`.
-- Engineering discipline: think before coding; simplicity first; surgical changes; goal/evidence discipline—local green is not task completion.
+- Engineering discipline: simplicity first; surgical changes; goal/evidence discipline—local green is not task completion.
 - **Sub-agent задачи** — контрактом: objective + границы (in/out) + формат результата + источники.
 
 ## Как пользоваться

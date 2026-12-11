@@ -46,7 +46,7 @@ Work through these in order:
 
    After exclusions, the **genuine** dead links split into three buckets — report them separately, do NOT bulk-delete:
    - **Renamed/moved**: target exists under a different name → fix the link to point to the real page (the only auto-fixable bucket, and only after confirming the target is semantically the same page).
-   - **Frontier (not yet created)**: hub concept referenced by intent (`[[VictoriaMetrics]]`, `[[ArgoCD]]`, `[[EKS]]`). Leave as a forward-link per the vault's lazy-fill convention («не создаём заглушки заранее»). Do NOT delete, do NOT auto-stub.
+   - **Frontier (not yet created)**: hub concept referenced by intent (`[[Tool A]]`, `[[Platform B]]`, `[[Service C]]`). Leave as a forward-link per the vault's lazy-fill convention («не создаём заглушки заранее»). Do NOT delete, do NOT auto-stub.
    - **Obsolete intent**: planned page no longer relevant → remove the link (human judgement, never automatic).
 3. **Stale claims**. Assertions on older pages that newer sources have contradicted or updated.
 4. **Missing pages**. Concepts or entities mentioned in multiple pages but lacking their own page.
@@ -54,7 +54,7 @@ Work through these in order:
 6. **Frontmatter gaps**. Pages missing required fields (type, status, created, updated, tags). 🔴 FAIL for files with **no frontmatter at all** — they are invisible to every retrieval index (reindex skips them, so /wiki-query, semantic search and tiling never see them); `python3 scripts/reindex.py` prints the INVISIBLE list.
 7. **Empty sections**. Headings with no content underneath.
 8. **Stale index entries**. Items in `wiki/index.md` pointing to renamed or deleted pages.
-9. **Address validity** (DragonScale Mechanism 2, opt-in). Validate `address:` fields, uniqueness, counter, post-rollout enforcement. Summary in **Address Validation** below; full spec — `references/address-validation.md`.
+9. **Address validity** (DragonScale Mechanism 2). Validate `address:` fields, uniqueness, counter, post-rollout enforcement. Summary in **Address Validation** below; full spec — `references/address-validation.md`.
 10. **Semantic tiling** (DragonScale Mechanism 3, opt-in). Flag candidate duplicate pages via embedding cosine similarity. Summary in **Semantic Tiling** below; full spec — `references/semantic-tiling.md`.
 11. **Frontmatter discipline**. Pages with bloated or stale frontmatter. See the **Frontmatter Discipline** section below.
 12. **Hot cache size**. Covered by Step 0 (`validate-vault.py` `hot` check: 800 words, 15 one-line bullets ≤160 chars, 8 threads, 120-word narrative). Here only: 🔴 FAIL if the frontmatter `updated:` line is longer than ~40 chars — summary content appended into the date field silently bloats hot.md.
@@ -71,7 +71,7 @@ Take severity from validator output; WARN remains for cosmetic findings and expl
 - **`related:` overflow** — `related:` array > 8 entries. Better: short list + long cross-references in the body. Hard cap is not enforced; this is a hint to declutter.
 - **Frontmatter block > 25 lines** — compact visibility lost. Suggest extracting auxiliary fields into the body, or merging arrays into flow-style.
 - **`tags:` missing/empty** — strict schema fails every Markdown page; untagged pages are invisible to tag-filter queries.
-- **`status: developing` > 30 days** — page hasn't moved out of `developing` since `updated:` field. Either promote to `evergreen`/`mature`, mark `superseded`/`closed`, or move into `wiki/questions/` if it's an unresolved open question.
+- **`status: developing` > 30 days** — page hasn't moved out of `developing` since `updated:` field. Either promote to `mature`/`evergreen`, or move into `wiki/questions/` if it's an unresolved open question.
 - **Missing `sessions:` array** — strict schema failure. `sessions: []` is accepted only as an explicit legacy-unknown marker and reported as WARN.
 
 Report under `## Frontmatter Discipline` section in the lint report. Suggest concrete remediation per finding (which tag to add, which status to set, which session id to backfill).
@@ -132,7 +132,7 @@ Enforce these during lint:
 
 | Element | Convention | Example |
 |---------|-----------|---------|
-| Filenames | Title Case with spaces | `Machine Learning.md` |
+| Filenames | Title Case or slug-style by meaning | `Machine Learning.md` |
 | Folders | lowercase with dashes | `wiki/data-models/` |
 | Tags | lowercase, hierarchical | `#domain/architecture` |
 | Wikilinks | match filename exactly | `[[Machine Learning]]` |
@@ -199,7 +199,7 @@ Lint does not generate canvas maps; /canvas runs only on explicit request when t
 
 ## Address Validation
 
-Opt-in (детект: `./scripts/allocate-address.sh` исполняемый + `.vault-meta/address-counter.txt` существует; иначе скип целиком). Полная спецификация — **Read** `references/address-validation.md`: классификация страниц (meta/fold excluded, post-rollout >= 2026-04-23 must-have, legacy backfill-eligible по манифесту `.vault-meta/legacy-pages.txt`), 6 проверок (формат `c-/l-NNNNNN`, уникальность, counter peek, post-rollout enforcement = error, legacy = informational, `.raw/.manifest.json` consistency) и формат секции отчёта. Lint только наблюдает — НЕ присваивает адреса.
+Mandatory: new non-exempt pages need an address from `./scripts/allocate-address.sh`; `vault-write.py` rejects post-rollout content pages without one. Exempt: `ADDRESS_EXEMPT_TYPES` in `scripts/vault_schema.py`. Полная спецификация — **Read** `references/address-validation.md`: классификация страниц (meta/fold excluded, post-rollout >= `ADDRESS_CUTOFF` must-have, legacy backfill-eligible), 6 проверок (формат `c-/l-NNNNNN`, уникальность, counter peek, post-rollout enforcement = error, legacy = informational, `.raw/.manifest.json` consistency) и формат секции отчёта. Lint только наблюдает — НЕ присваивает адреса.
 
 ## Skill size and quality
 
@@ -210,8 +210,8 @@ python3 scripts/check-skill-budget.py
 python3 skills/improve-skills/scripts/audit_skills.py --strict
 ```
 
-`check-skill-budget.py` enforces the current aggregate description limit of
-7500 bytes and rejects growth beyond the reviewed body/reference baseline.
+`check-skill-budget.py` enforces its aggregate description limit
+(`DEFAULT_LIMIT`) and rejects growth beyond the reviewed body/reference baseline.
 `audit_skills.py` verifies inventory, frontmatter identity, cross-runtime
 explicit-only parity, local context pointers, placeholders, and the 500-line
 disclosure ceiling. Put their output in `## Skill Size & Quality`; do not

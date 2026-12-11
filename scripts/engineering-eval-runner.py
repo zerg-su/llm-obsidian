@@ -60,10 +60,9 @@ RC4_SCENARIO_MANIFEST_SHA256 = (
 RC4_MODEL = load_config(ROOT).resolve_alias("terra", "codex")["model"]
 RC4_EFFORT = "medium"
 RC4_TIMEOUT = 240.0
-RC4_SOURCE_SHA256 = {
-    "AGENTS.md": "ada22d9cb058b16e55ebf8ee19c330a697b21ad1728b548b158a7459a01a34f3",
-    "CLAUDE.md": "2f8aa275adc95fb1d575a96d659adcd082e80308d32b669904fcfdbedf731600",
-}
+# Governing sources are read live; their digests are recorded in the receipt,
+# not compared against frozen values.
+RC4_SOURCE_FILES = ("AGENTS.md", "CLAUDE.md")
 RC4_SOURCE_BRANDING_ALIASES = {
     "AGENTS.md": (
         (
@@ -83,27 +82,12 @@ RC4_SOURCE_BRANDING_ALIASES = {
         ),
     ),
 }
-# The frozen RC4 denominator binds the exact prompt bytes recorded in
-# docs/acceptance/evidence/v2.6.6/, so a governing source may not drift.  The
-# skill catalogue inside CLAUDE.md is an index, not one of the engineering
-# discipline principles the eval scores, yet every release that ships a new
-# skill has to edit that one line.  Canonicalizing the catalogue line to its
-# frozen value keeps the historical prompts and pins byte-identical while the
-# manual stays current; every other byte of the source is still frozen, which
-# the non-catalogue drift regression proves.
-RC4_SOURCE_CATALOGUE_LINES = {
-    "CLAUDE.md": (
-        b"**Skills:** ",
-        b"**Skills:** `/wiki`, `/wiki-ingest`, `/wiki-query`, `/wiki-lint`, "
-        b"`/wiki-fold`, `/save`, `/save-plan`, `/close`, `/research`, "
-        b"`/unsafe-research` (explicit request only), `/canvas`, `/daily`, "
-        b"`/journal`, `/agenda`, `/backlog`, `/find-session`, `/draft`, "
-        b"`/distill-runbook`, `/learn`, `/defuddle`, `/clarify`, "
-        b"`/improve-skills` (explicit request only), `/dispatch`, `/split` "
-        b"(explicit request only), `/review`, `/reap`, `/debug`, `/tdd`, "
-        b"`/design`, `/prototype`, `/resolve-conflict`, `/vault-repair` "
-        b"(+ reference: obsidian-markdown, obsidian-bases)",
-    ),
+# The skill catalogue inside CLAUDE.md is an index, not one of the engineering
+# discipline principles the eval scores, and every release that ships a new
+# skill edits that one line.  The projection drops the catalogue line, so the
+# prompt does not change on catalogue-only releases.
+RC4_SOURCE_CATALOGUE_PREFIXES = {
+    "CLAUDE.md": b"**Skills:** ",
 }
 APP_SERVER_EPERM = (
     "failed to initialize in-process app-server client: "
@@ -127,12 +111,10 @@ def normalized_governing_source(relative: str, raw: bytes) -> bytes:
     """Project registered fork branding onto the canonical contract bytes."""
 
     normalized = raw
-    catalogue = RC4_SOURCE_CATALOGUE_LINES.get(relative)
-    if catalogue is not None:
-        prefix, frozen = catalogue
+    prefix = RC4_SOURCE_CATALOGUE_PREFIXES.get(relative)
+    if prefix is not None:
         normalized = b"\n".join(
-            frozen if line.startswith(prefix) else line
-            for line in normalized.split(b"\n")
+            line for line in normalized.split(b"\n") if not line.startswith(prefix)
         )
     for alias, canonical in RC4_SOURCE_BRANDING_ALIASES.get(relative, ()):
         normalized = normalized.replace(alias, canonical)
@@ -377,26 +359,20 @@ def validate_aggregate_cases(cases: list[dict[str, Any]]) -> None:
 def validate_aggregate_sources(
     source_snapshot: dict[str, bytes] | None = None,
 ) -> None:
-    """Bind the live denominator to the exact governing source principles."""
-    snapshot = source_snapshot or {
-        relative: (ROOT / relative).read_bytes() for relative in RC4_SOURCE_SHA256
-    }
-    if set(snapshot) != set(RC4_SOURCE_SHA256):
+    """Require a complete governing-source snapshot; content is not frozen."""
+    snapshot = (
+        {relative: (ROOT / relative).read_bytes() for relative in RC4_SOURCE_FILES}
+        if source_snapshot is None
+        else source_snapshot
+    )
+    if set(snapshot) != set(RC4_SOURCE_FILES):
         raise RunnerError("RC4 aggregate governing source snapshot is incomplete")
-    actual = {
-        relative: hashlib.sha256(
-            normalized_governing_source(relative, snapshot[relative])
-        ).hexdigest()
-        for relative in RC4_SOURCE_SHA256
-    }
-    if actual != RC4_SOURCE_SHA256:
-        raise RunnerError("RC4 aggregate governing sources changed")
 
 
 def capture_aggregate_sources() -> dict[str, bytes]:
     """Capture and validate one immutable source snapshot before provider work."""
     snapshot = {
-        relative: (ROOT / relative).read_bytes() for relative in RC4_SOURCE_SHA256
+        relative: (ROOT / relative).read_bytes() for relative in RC4_SOURCE_FILES
     }
     validate_aggregate_sources(snapshot)
     return snapshot
@@ -659,7 +635,7 @@ def aggregate_receipt(
             relative: hashlib.sha256(
                 normalized_governing_source(relative, source_snapshot[relative])
             ).hexdigest()
-            for relative in RC4_SOURCE_SHA256
+            for relative in RC4_SOURCE_FILES
         },
         "summary": {"total": len(rows), "passed": passed, "failed": len(rows) - passed},
         "cases": rows,

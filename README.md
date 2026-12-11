@@ -37,7 +37,7 @@ The guiding rule is simple: if a deterministic program can perform a step withou
 |---|---|
 | **Software engineer** | Requirements clarification, code plans, isolated worktrees, opposite-model review, durable decisions, runbooks, and searchable project history. |
 | **DevOps / platform engineer** | Visible parallel operations, command capture, incident/runbook memory, strict external-effect boundaries, task supervision, and local MCP infrastructure. |
-| **Researcher or analyst** | Protected web acquisition, networkless synthesis, document normalization, source provenance, multilingual retrieval, and linked notes. |
+| **Researcher or analyst** | Cited web research, document normalization, source provenance, multilingual retrieval, and linked notes. |
 | **Knowledge worker** | Journal, agenda, backlog, daily summaries, saved conversations, document ingestion, drafting help, and an Obsidian UI over plain files. |
 | **Power user running several projects** | One cmux workspace can hold project/task tabs; each task keeps stable IDs and model-specific lanes instead of guessing by window title or recency. |
 
@@ -210,21 +210,16 @@ Docling runs before the LLM. The bootstrap prefetches layout, table, and `ru,en`
 
 See [document ingestion](docs/document-ingestion.md) for limits, cache layout, and recovery.
 
-## Protected research
+## Research
 
-Networked research uses two isolated contexts:
+`research` runs web search in the current session and returns an answer that
+cites a URL for every web claim. Fetched pages are untrusted data, and private
+vault content never goes into queries or URLs. Vault writes happen only on
+explicit request, through `/save`. The isolated two-context transport
+(`scripts/research-isolation.py`) stays in the repository but is not used until
+it moves from cmux to Orca.
 
-1. a web-enabled fetcher that cannot read the vault;
-2. a networkless synthesizer that receives only the validated artifact and explicitly selected context.
-
-The coordinator validates the cited result and performs the only vault write.
-Persistent task lanes retain provider context only inside the exact task and
-isolation domain, so follow-up research does not start from zero. Every
-operation gets fresh scratch. `unsafe-research` is a separate, explicitly
-authorized single-context escape hatch; it never becomes a silent fallback from
-protected research.
-
-## The 34 shipped skills
+## Shipped skills
 
 Claude invokes them through its plugin UI (`/skill`). Codex uses the generated repo-local marketplace (`$llm-obsidian:skill`). The mechanics live in `skills/<name>/SKILL.md`, so another coding agent can follow them manually even without plugin support.
 
@@ -233,7 +228,7 @@ Claude invokes them through its plugin UI (`/skill`). Codex uses the generated r
 | **Orientation and alignment** | `wiki` bootstraps the vault; `clarify` performs one-question-at-a-time requirements/design alignment before implementation. |
 | **Capture and writing** | `save`, `save-plan`, `journal`, `backlog`, `daily`, and `agenda` turn conversations and dated work into canonical vault data. |
 | **Knowledge access** | `wiki-query`, `find-session`, `orca-open-session`, `wiki-lint`, and `wiki-fold` retrieve, audit, and compact durable knowledge. |
-| **Documents and web** | `wiki-ingest`, `defuddle`, `research`, and `unsafe-research` normalize sources and keep trust domains explicit. |
+| **Documents and web** | `wiki-ingest`, `defuddle`, and `research` normalize sources and keep web content marked as untrusted. |
 | **Engineering** | `debug`, `tdd`, `mutation-testing`, `design`, `prototype`, and `resolve-conflict` cover implementation and isolated behavioral test checks; the harness owns lifecycle mechanics. |
 | **Thinking and communication** | `draft` proposes redacted external replies; `learn` tutors from your notes; `distill-runbook` turns sanitized shell history into human-executable procedures. |
 | **Skill quality** | `improve-skills` explicitly audits invocation, information hierarchy, completion criteria, and pruning while preserving behavior. |
@@ -384,7 +379,7 @@ Read [unattended pipeline operations](docs/unattended-pipeline-operations.md), [
 - **Linux has basic script-level portability, not full product support.** Core Python/Bash mechanics can work, but the cmux/launchd-centered experience is not currently promised or release-gated.
 - **Windows is not supported.**
 - **Claude Code and Codex CLI are the only first-class runtimes.** Another adapter is useful only if it preserves the same contracts and tests.
-- **cmux is required for visible dispatch/review/research lanes.** Wiki, retrieval, writing, and most productivity skills work without it.
+- **cmux is required for visible dispatch/review lanes.** Wiki, retrieval, writing, and most productivity skills work without it.
 - **Cross-model review is not formal verification.**
 - **Mobile is not the primary operating surface.** Obsidian files can sync to mobile, but the workflow is designed around substantial project work on a laptop.
 

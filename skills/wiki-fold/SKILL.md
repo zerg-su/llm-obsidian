@@ -2,7 +2,7 @@
 name: wiki-fold
 metadata:
   version: 2.0.0
-description: "Deterministic rollup of the oldest unprocessed operation-log entries. Entry content hashes replace the fragile fold counter; existing fold pages are the processed-ID ledger. Dry-run by default, transactional commit on explicit request. Triggers: fold the log, run a fold, wiki-fold, log rollup."
+description: "Deterministic rollup of the oldest unprocessed operation-log entries. Keyed by entry content hashes; fold pages are the processed-ID ledger. Dry-run by default, transactional commit on explicit request. Triggers: fold the log, run a fold, wiki-fold, log rollup."
 allowed-tools: Read Bash
 ---
 
@@ -18,7 +18,6 @@ Delegate selection, IDs, rendering, and commit to `scripts/fold-log.py`. Do not 
 - `operation == fold` entries are never children of another flat fold.
 - The fold ID contains the first and last boundary hashes, so the same input range has the same path.
 - Children remain in `wiki/log.md`; folding is additive.
-- There is no mutable `last-fold-count.txt` counter.
 
 ## Workflow
 
@@ -61,6 +60,5 @@ Revert the single scoped commit. Child log entries were never changed. Do not de
 - Do not use Write/Edit for fold artifacts.
 - Do not include a partial batch.
 - Do not use dates alone in fold IDs.
-- Do not reintroduce a fold counter.
 - Do not include fold-operation log entries as children.
 - Do not update `wiki/hot.md` for a fold.

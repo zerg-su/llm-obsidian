@@ -22,7 +22,7 @@
 5. **Долгая task:** `save-plan` → `dispatch` → `review` → coordinator `reap`.
 6. **Найти прошлую работу:** `find-session` → `wiki-query` для canonical facts.
 7. **Импортировать PDF:** `wiki-ingest` → validate → query по целевому разделу.
-8. **Исследовать текущий вопрос:** protected `research`; `unsafe-research` только явно.
+8. **Исследовать текущий вопрос:** `research` с цитатами в текущей сессии.
 9. **Подготовить ответ:** `wiki-query` → `draft`; пользователь отправляет сам.
 10. **Собрать EOD:** `daily`; для датированного будущего действия — `journal`.
 11. **Разобрать inbox:** `backlog list` → promote в `save`/plan или drop.

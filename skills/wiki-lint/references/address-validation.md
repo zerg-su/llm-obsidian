@@ -2,23 +2,11 @@
 
 Read on demand из wiki-lint check 9. Канонические правила классификации, 6 проверок и формат секции отчёта.
 
-## Address Validation (DragonScale Mechanism 2 MVP)
+## Address Validation (DragonScale Mechanism 2)
 
-**Opt-in feature.** Address Validation runs only if the vault is using DragonScale, detected by:
+**Mandatory.** Every new non-exempt page needs an address from `./scripts/allocate-address.sh`; `vault-write.py` rejects a post-rollout content page without it. Exempt types are those in `ADDRESS_EXEMPT_TYPES` (`scripts/vault_schema.py`). Always run the checks below.
 
-```bash
-if [ -x ./scripts/allocate-address.sh ] && [ -f ./.vault-meta/address-counter.txt ]; then
-  DRAGONSCALE_ADDRESSES=1
-else
-  DRAGONSCALE_ADDRESSES=0
-fi
-```
-
-When `DRAGONSCALE_ADDRESSES=0`, skip this entire section. Missing `address:` fields are not flagged, not even informationally. Pages that happen to have an `address:` field are passed through unvalidated (treat as user-managed metadata).
-
-When `DRAGONSCALE_ADDRESSES=1`, proceed with the rollout baseline and checks below.
-
-Rollout baseline: **2026-04-23** (Phase 2 ship date in vaults that adopted DragonScale on that day). Vaults that adopted DragonScale later should override this baseline by setting the earliest `created:` date of any addressed page as their personal rollout date. Record the chosen baseline at the top of `.vault-meta/legacy-pages.txt` as a commented line: `# rollout: YYYY-MM-DD`.
+Rollout cutoff: `ADDRESS_CUTOFF` (2026-04-23) in `scripts/vault_schema.py`. Pages with `created:` before it are legacy.
 
 ### Classification rule (applied per page)
 
@@ -26,11 +14,11 @@ Before validating anything, classify the page:
 
 | Classification | Criteria |
 |---|---|
-| **Meta / fold / daily / excluded** | `type == "daily"` (date pages under `wiki/daily/`, high-churn, one per day) OR file is in `wiki/folds/` OR filename in `{_index.md, index.md, log.md, hot.md, overview.md, dashboard.md, dashboard.base, Wiki Map.md, getting-started.md}`. Address not required. |
-| **Post-rollout (must have address)** | `type` is not meta/fold/daily AND frontmatter `created:` date is >= 2026-04-23 AND file path is NOT in the legacy baseline manifest. |
-| **Legacy (backfill-eligible)** | `type` is not meta/fold/daily AND frontmatter `created:` date is < 2026-04-23 OR file path IS in the legacy baseline manifest. Address not required until backfill. |
+| **Exempt** | `type` is in `ADDRESS_EXEMPT_TYPES` (`scripts/vault_schema.py`), or the file is not written as a page (`log.md`, generated `_index.md`, non-`.md` files). Fold pages use `fold_id`. Address not required. |
+| **Post-rollout (must have address)** | `type` is not in `ADDRESS_EXEMPT_TYPES` AND frontmatter `created:` date is >= `ADDRESS_CUTOFF`. |
+| **Legacy (backfill-eligible)** | `type` is not in `ADDRESS_EXEMPT_TYPES` AND frontmatter `created:` date is < `ADDRESS_CUTOFF`. Address not required until backfill. |
 
-**Legacy baseline manifest**: optional file at `.vault-meta/legacy-pages.txt`, one relative path per line. Pages listed there are treated as legacy regardless of `created:` date. Use this to grandfather pages whose `created:` metadata is wrong or missing.
+Take `ADDRESS_EXEMPT_TYPES` and `ADDRESS_CUTOFF` from `scripts/vault_schema.py`; the writer enforces them. A page with wrong or missing `created:` metadata is fixed in its frontmatter, not grandfathered.
 
 ### Validation checks (run in order)
 
@@ -79,7 +67,7 @@ Lint only observes. Do NOT auto-assign missing addresses during lint. Assignment
 - `.raw/.manifest.json` maps `wiki/foo.md` -> `c-000010` but page frontmatter has `c-000012`. Resolve mismatch.
 
 ### Pending backfill (informational)
-- M legacy pages without addresses. See `.vault-meta/legacy-pages.txt` for the canonical legacy set, or filter by `created:` < 2026-04-23.
+- M legacy pages without addresses (`created:` before `ADDRESS_CUTOFF`).
 ```
 
 ---

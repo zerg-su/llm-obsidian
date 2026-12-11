@@ -3216,7 +3216,7 @@ with tempfile.TemporaryDirectory(prefix="runtime-sessions.") as raw:
         stuck_store,
         stuck_cmux,
         FakeProcess([]),
-        {"codex": FakeDriver()},
+        {"claude": FakeDriver()},
         preflight=lambda _route, _callback_dir: CapabilityReport(
             route, True, ("provider:profile-valid",)
         ),
@@ -3265,7 +3265,7 @@ with tempfile.TemporaryDirectory(prefix="runtime-sessions.") as raw:
         legacy_store,
         legacy_cmux,
         FakeProcess([]),
-        {"codex": FakeDriver()},
+        {"claude": FakeDriver()},
         preflight=lambda _route, _callback_dir: CapabilityReport(
             route, True, ("provider:profile-valid",)
         ),
